@@ -1,0 +1,16 @@
+{
+    "clangd.arguments": [
+        "-j=10",
+        "--query-driver=**",
+        "--background-index",
+        "--header-insertion=never",
+        "--pch-storage=memory",
+        "--rename-file-limit=0",
+        "--background-index-priority=background",
+        "--pretty",
+        "--compile-commands-dir=bld"
+    ],
+    "clangd.fallbackFlags": [
+        "-xc++"
+    ]
+}
