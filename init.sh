@@ -28,7 +28,7 @@ pip config set global.index-url http://pypi.devops.xiaohongshu.com/simple
 pip config set global.trusted-host pypi.devops.xiaohongshu.com
 apt update
 
-APT_PACKAGES=(zsh zip vim tmux tree htop iftop)
+APT_PACKAGES=(zsh zip vim tmux tree htop iftop net-tools)
 if [ "$SKIP_SSH_SERVER" = "0" ]; then
     APT_PACKAGES=(openssh-server "${APT_PACKAGES[@]}")
 fi
@@ -48,11 +48,11 @@ git config --global user.name "Yuting Jia"
 git config --global user.email "jiayuting@xiaohongshu.com"
 
 mkdir -p /root/.ssh  
+echo 'https_proxy="10.7.4.2:3128"' >>/etc/environment
 if [ ! -d ~/.oh-my-zsh ]; then
 https_proxy=10.7.4.2:3128 git clone https://github.com/ohmyzsh/ohmyzsh.git ~/.oh-my-zsh --single-branch
 cp ~/.oh-my-zsh/templates/zshrc.zsh-template ~/.zshrc
 sed -i "s/robbyrussell/agnoster/" ~/.zshrc
-echo 'https_proxy="10.7.4.2:3128"' >>/etc/environment
 cat <<EOF >>~/.zshrc
 bindkey '^[b' backward-word      # Option+左箭头，按单词向后移动
 bindkey '^[f' forward-word       # Option+右箭头，按单词向前移动
